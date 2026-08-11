@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Elareef — Software Engineer → Agricultural AI Researcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#0B1A10; --bg2:#101F15; --bg3:#152A1B; --border:#1E3524;
+    --green:#4ADE80; --green-dim:#2D7A4A; --text:#E8F0EA; --muted:#7A9A82;
+    --accent2:#A3E4B0; --mono:'JetBrains Mono',monospace;
+    --sans:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 3rem; background:rgba(11,26,16,0.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+  .nav-logo { font-family:var(--mono); font-size:.85rem; color:var(--green); letter-spacing:.05em; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { font-family:var(--sans); font-size:.82rem; font-weight:500; color:var(--muted); text-decoration:none; letter-spacing:.04em; text-transform:uppercase; transition:color .2s; }
+  .nav-links a:hover { color:var(--green); }
+
+  /* HERO */
+  #hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:8rem 3rem 5rem; position:relative; overflow:hidden; }
+  .hero-grid-bg { position:absolute; inset:0; opacity:.04; background-image:linear-gradient(var(--green) 1px,transparent 1px),linear-gradient(90deg,var(--green) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; }
+  .hero-tag { font-family:var(--mono); font-size:.8rem; color:var(--green); letter-spacing:.12em; text-transform:uppercase; margin-bottom:1.5rem; }
+  .hero-name { font-family:var(--sans); font-size:clamp(2.8rem,6vw,5rem); font-weight:700; line-height:1.05; color:var(--text); margin-bottom:1rem; }
+  .hero-name span { color:var(--green); }
+  .terminal-line { font-family:var(--mono); font-size:clamp(.85rem,1.6vw,1.05rem); color:var(--accent2); margin-bottom:2rem; min-height:1.6em; }
+  .cursor { display:inline-block; width:2px; height:1em; background:var(--green); margin-left:2px; vertical-align:middle; animation:blink .8s step-end infinite; }
+  @keyframes blink { 50%{opacity:0} }
+  .hero-bio { max-width:640px; color:var(--muted); font-size:1.02rem; line-height:1.8; margin-bottom:2.5rem; }
+  .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { padding:.75rem 1.75rem; background:var(--green); color:#0B1A10; font-family:var(--sans); font-weight:600; font-size:.9rem; border:none; border-radius:4px; cursor:pointer; text-decoration:none; transition:background .2s,transform .15s; display:inline-block; }
+  .btn-primary:hover { background:#6EE79A; transform:translateY(-1px); }
+  .btn-secondary { padding:.75rem 1.75rem; background:transparent; color:var(--green); font-family:var(--sans); font-weight:600; font-size:.9rem; border:1.5px solid var(--green-dim); border-radius:4px; cursor:pointer; text-decoration:none; transition:border-color .2s,transform .15s; display:inline-block; }
+  .btn-secondary:hover { border-color:var(--green); transform:translateY(-1px); }
+  .hero-stats { display:flex; gap:3rem; margin-top:4rem; padding-top:2rem; border-top:1px solid var(--border); flex-wrap:wrap; }
+  .stat-val { font-family:var(--sans); font-size:2rem; font-weight:700; color:var(--green); }
+  .stat-label { font-size:.78rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:.15rem; }
+
+  /* SHARED */
+  section { padding:6rem 3rem; border-top:1px solid var(--border); }
+  .section-tag { font-family:var(--mono); font-size:.72rem; color:var(--green); letter-spacing:.14em; text-transform:uppercase; margin-bottom:.75rem; }
+  .section-title { font-family:var(--sans); font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; margin-bottom:1rem; color:var(--text); }
+  .section-sub { color:var(--muted); max-width:580px; font-size:1rem; margin-bottom:3rem; line-height:1.75; }
+
+  /* JOURNEY / TRANSITION */
+  #journey { background:var(--bg2); }
+  .journey-columns { display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:center; }
+  .journey-side { padding:2rem; }
+  .journey-side.left { background:var(--bg3); border:1px solid var(--border); border-radius:8px 0 0 8px; }
+  .journey-side.right { background:var(--bg3); border:1px solid var(--border); border-radius:0 8px 8px 0; border-left:none; }
+  .journey-arrow { width:56px; display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:0 .5rem; }
+  .arrow-line { width:1px; flex:1; min-height:40px; background:var(--green-dim); }
+  .arrow-icon { color:var(--green); font-size:1.4rem; line-height:1; }
+  .journey-label { font-family:var(--mono); font-size:.7rem; color:var(--green); letter-spacing:.1em; text-transform:uppercase; margin-bottom:.75rem; }
+  .journey-title { font-family:var(--sans); font-weight:700; font-size:1.1rem; color:var(--text); margin-bottom:.6rem; }
+  .journey-items { list-style:none; display:flex; flex-direction:column; gap:.4rem; }
+  .journey-items li { font-size:.88rem; color:var(--muted); display:flex; align-items:baseline; gap:.5rem; }
+  .journey-items li::before { content:'—'; color:var(--green-dim); flex-shrink:0; }
+  .journey-bridge { margin-top:2.5rem; padding:1.25rem 1.5rem; background:rgba(74,222,128,.06); border:1px solid rgba(74,222,128,.18); border-radius:6px; font-size:.9rem; color:var(--accent2); line-height:1.7; }
+
+  /* EXPERIENCE */
+  .exp-list { display:flex; flex-direction:column; gap:1.25rem; }
+  .exp-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1.75rem; transition:border-color .2s; }
+  .exp-card:hover { border-color:var(--green-dim); }
+  .exp-card.current { border-left:3px solid var(--green); }
+  .exp-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; margin-bottom:.6rem; }
+  .exp-title { font-family:var(--sans); font-weight:600; font-size:1.02rem; color:var(--text); }
+  .exp-company { font-size:.88rem; color:var(--green); margin-top:.1rem; }
+  .exp-date { font-family:var(--mono); font-size:.75rem; color:var(--muted); white-space:nowrap; background:var(--bg3); padding:.25rem .6rem; border-radius:3px; border:1px solid var(--border); }
+  .exp-desc { font-size:.9rem; color:var(--muted); line-height:1.72; }
+  .exp-tags { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.85rem; }
+  .tag-pill { font-family:var(--mono); font-size:.7rem; background:var(--bg3); border:1px solid var(--border); color:var(--muted); padding:.18rem .5rem; border-radius:3px; }
+  .tag-pill.green { color:var(--green); border-color:var(--green-dim); background:rgba(74,222,128,.07); }
+
+  /* PROJECTS */
+  .projects-list { display:flex; flex-direction:column; gap:1.5rem; }
+  .project-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:2rem; display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:start; transition:border-color .2s; }
+  .project-card:hover { border-color:var(--green-dim); }
+  .project-card.featured { border-color:var(--green-dim); border-left:3px solid var(--green); }
+  .project-badge { font-family:var(--mono); font-size:.68rem; color:var(--green); background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.25); padding:.22rem .55rem; border-radius:3px; white-space:nowrap; letter-spacing:.06em; }
+  .project-title { font-family:var(--sans); font-size:1.08rem; font-weight:600; color:var(--text); margin-bottom:.35rem; }
+  .project-desc { font-size:.9rem; color:var(--muted); line-height:1.72; margin-bottom:.9rem; }
+  .project-meta { display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom:.9rem; }
+  .meta-item { font-family:var(--mono); font-size:.76rem; color:var(--accent2); }
+  .meta-item span { color:var(--muted); }
+
+  /* SKILLS */
+  .skills-layout { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:2rem; }
+  .skill-group-title { font-family:var(--sans); font-size:.82rem; font-weight:600; color:var(--green); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.9rem; }
+  .skill-item { display:flex; align-items:center; justify-content:space-between; padding:.45rem 0; border-bottom:1px solid var(--border); }
+  .skill-name { font-size:.88rem; color:var(--text); }
+  .skill-bar-wrap { width:72px; height:3px; background:var(--border); border-radius:2px; }
+  .skill-bar { height:100%; background:var(--green); border-radius:2px; }
+
+  /* LANGUAGES */
+  .lang-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-top:2.5rem; }
+  .lang-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1.1rem 1.25rem; }
+  .lang-name { font-family:var(--sans); font-weight:600; font-size:.92rem; color:var(--text); margin-bottom:.25rem; }
+  .lang-level { font-family:var(--mono); font-size:.72rem; color:var(--green); }
+
+  /* EDUCATION */
+  .timeline { position:relative; padding-left:2rem; }
+  .timeline::before { content:''; position:absolute; left:0; top:.5rem; bottom:.5rem; width:1px; background:var(--border); }
+  .timeline-item { position:relative; margin-bottom:2.5rem; }
+  .timeline-dot { position:absolute; left:-2.4rem; top:.35rem; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); box-shadow:0 0 0 2px var(--green-dim); }
+  .tl-date { font-family:var(--mono); font-size:.76rem; color:var(--green); margin-bottom:.25rem; }
+  .tl-degree { font-family:var(--sans); font-weight:600; font-size:1rem; color:var(--text); }
+  .tl-place { font-size:.88rem; color:var(--muted); margin-bottom:.35rem; }
+  .tl-note { font-size:.86rem; color:var(--muted); line-height:1.65; }
+
+  /* RESEARCH */
+  .interests-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.25rem; }
+  .interest-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1.6rem; transition:border-color .2s,transform .2s; }
+  .interest-card:hover { border-color:var(--green-dim); transform:translateY(-3px); }
+  .interest-icon { font-size:1.6rem; margin-bottom:.85rem; }
+  .interest-title { font-family:var(--sans); font-weight:600; font-size:.97rem; color:var(--text); margin-bottom:.4rem; }
+  .interest-desc { font-size:.87rem; color:var(--muted); line-height:1.65; }
+
+  /* CONTACT */
+  #contact { background:var(--bg2); }
+  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
+  .contact-links { display:flex; flex-direction:column; gap:.9rem; margin-top:1.5rem; }
+  .contact-link { display:flex; align-items:center; gap:.85rem; padding:.9rem 1.15rem; background:var(--bg3); border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--text); font-size:.9rem; transition:border-color .2s,transform .15s; }
+  .contact-link:hover { border-color:var(--green-dim); transform:translateX(4px); }
+  .contact-link-icon { font-size:1rem; min-width:1.4rem; text-align:center; }
+  .contact-link-label { color:var(--muted); font-size:.76rem; display:block; }
+  .contact-note { background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:6px; padding:1.4rem; font-size:.88rem; color:var(--muted); line-height:1.72; margin-top:2rem; }
+
+  footer { padding:2rem 3rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:.76rem; color:var(--muted); flex-wrap:wrap; gap:.5rem; }
+  footer span { color:var(--green); }
+
+  @media(max-width:768px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    #hero,section{padding:5rem 1.5rem 3rem}
+    .hero-stats{gap:1.5rem}
+    .contact-grid{grid-template-columns:1fr;gap:2rem}
+    .project-card{grid-template-columns:1fr}
+    .journey-columns{grid-template-columns:1fr;gap:1rem}
+    .journey-side.left{border-radius:8px}
+    .journey-side.right{border-radius:8px;border-left:1px solid var(--border)}
+    .journey-arrow{flex-direction:row;width:auto;padding:.5rem 0}
+    .arrow-line{width:40px;height:1px;min-height:unset}
+    footer{flex-direction:column;text-align:center}
+  }
+  @media(prefers-reduced-motion:reduce){ .cursor{animation:none} *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ME.research</div>
+  <ul class="nav-links">
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-tag">// Software Engineer → Agricultural Robotics &amp; AI Researcher · Lisbon, Portugal</div>
+  <h1 class="hero-name">Mohamed<br><span>Elareef</span></h1>
+  <div class="terminal-line"><span id="typed-text"></span><span class="cursor"></span></div>
+  <p class="hero-bio">
+    8+ years as a software engineer (PHP · Laravel · Python · Full Stack), followed by an 
+    MSc in Artificial Intelligence with a research focus on predictive modeling and deep learning. 
+    Now directing that engineering depth toward agricultural robotics — building open-source tools 
+    that address real gaps in published research, with a focus on computer vision for autonomous 
+    field robots. Seeking a funded PhD or research position in Europe.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View Research Projects</a>
+    <a href="mailto:m.a.elareef@gmail.com" class="btn-secondary">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">8+</div><div class="stat-label">Years<br>Engineering</div></div>
+    <div><div class="stat-val">MSc</div><div class="stat-label">Artificial<br>Intelligence</div></div>
+    <div><div class="stat-val">92%</div><div class="stat-label">Val. Accuracy<br>PlantVillage</div></div>
+    <div><div class="stat-val">4</div><div class="stat-label">Languages<br>Spoken</div></div>
+  </div>
+</section>
+
+<!-- ── JOURNEY ── -->
+<section id="journey">
+  <div class="section-tag">// professional transition</div>
+  <h2 class="section-title">From Engineering to Research</h2>
+  <p class="section-sub">A deliberate pivot — using a decade of software engineering as the foundation for applied AI research in agricultural robotics.</p>
+
+  <div class="journey-columns">
+    <div class="journey-side left">
+      <div class="journey-label">2015 → 2023</div>
+      <div class="journey-title">Software Engineer</div>
+      <ul class="journey-items">
+        <li>PHP Backend Development — 8 years</li>
+        <li>Laravel Framework — 6 years</li>
+        <li>Full Stack (Vue.js + Laravel)</li>
+        <li>Symfony, Django, FastAPI, Flask</li>
+        <li>Python Development — 2 years</li>
+        <li>Production systems, APIs, databases</li>
+      </ul>
+    </div>
+    <div class="journey-arrow">
+      <div class="arrow-line"></div>
+      <div class="arrow-icon">→</div>
+      <div class="arrow-line"></div>
+    </div>
+    <div class="journey-side right">
+      <div class="journey-label">2022 → Present</div>
+      <div class="journey-title">AI Researcher</div>
+      <ul class="journey-items">
+        <li>MSc in AI — Cairo University</li>
+        <li>Thesis: Stock price prediction with Deep Learning</li>
+        <li>Computer vision for agricultural robotics</li>
+        <li>Plant disease detection (92% accuracy)</li>
+        <li>Forestry trunk segmentation — YOLOv11</li>
+        <li>Research collaboration with Turkish university</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="journey-bridge">
+    💡 <strong style="color:var(--green)">Why this matters for research:</strong> 
+    The engineering background means I build systems that actually run — reproducible pipelines, 
+    clean codebases, production-ready tools. The AI research focus means I ask the right questions. 
+    Together, that's what agricultural robotics needs: researchers who can implement.
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section id="experience">
+  <div class="section-tag">// work history</div>
+  <h2 class="section-title">Experience</h2>
+  <p class="section-sub">From backend engineering in Egypt to technical support for Google's developer ecosystem in Lisbon — a career defined by technical depth and adaptability.</p>
+
+  <div class="exp-list">
+
+    <div class="exp-card current">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">T3 Developer Support Agent — Google Project (AR &amp; UK)</div>
+          <div class="exp-company">Teleperformance Portugal · Lisbon</div>
+        </div>
+        <div class="exp-date">Jun 2025 — Present</div>
+      </div>
+      <div class="exp-desc">
+        Tier-3 technical support for Google Developer Apps, handling the most complex escalations 
+        from the Arabic and UK markets. Requires deep knowledge of Google's developer ecosystem, 
+        diagnostic reasoning under pressure, and communication across languages and cultures. 
+        Selected from a competitive cohort after a structured training programme.
+      </div>
+      <div class="exp-tags">
+        <span class="tag-pill green">Current Role</span>
+        <span class="tag-pill">Google Developer Ecosystem</span>
+        <span class="tag-pill">Technical Escalation T3</span>
+        <span class="tag-pill">AR + UK Markets</span>
+        <span class="tag-pill">Multilingual</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">AI Research Collaborator (Voluntary)</div>
+          <div class="exp-company">Recep Tayyip Erdoğan University · Turkey (Remote)</div>
+        </div>
+        <div class="exp-date">Jun 2026</div>
+      </div>
+      <div class="exp-desc">
+        Invited collaborator on a published study in AI-based fetal echocardiography 
+        (cardiac imaging with deep learning). Contributed applied computer vision expertise, 
+        reviewed methodology, and signed a formal collaboration agreement with the research team.
+      </div>
+      <div class="exp-tags">
+        <span class="tag-pill">Medical Imaging AI</span>
+        <span class="tag-pill">Fetal Echocardiography</span>
+        <span class="tag-pill">Published Collaboration</span>
+        <span class="tag-pill">Deep Learning</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Senior PHP / Laravel Backend Developer</div>
+          <div class="exp-company">Various companies · Egypt &amp; Remote</div>
+        </div>
+        <div class="exp-date">~2015 — 2023</div>
+      </div>
+      <div class="exp-desc">
+        Eight years building backend systems with PHP and Laravel across multiple companies and 
+        projects. Delivered production APIs, database-driven web applications, and full-stack 
+        systems using Vue.js + Laravel. Also worked with Symfony, Django, FastAPI, and Flask. 
+        Concurrent with MSc studies, developed strong Python skills applied to 
+        data science, machine learning, and deep learning.
+      </div>
+      <div class="exp-tags">
+        <span class="tag-pill">PHP · 8 yrs</span>
+        <span class="tag-pill">Laravel · 6 yrs</span>
+        <span class="tag-pill">Symfony</span>
+        <span class="tag-pill">Django / FastAPI / Flask</span>
+        <span class="tag-pill">Vue.js</span>
+        <span class="tag-pill">Python · 2 yrs</span>
+        <span class="tag-pill">MySQL / PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Remote Property Manager</div>
+          <div class="exp-company">Self-Employed · Egypt (managed from Lisbon)</div>
+        </div>
+        <div class="exp-date">2024 — Present</div>
+      </div>
+      <div class="exp-desc">
+        Managing residential rental properties remotely via Airbnb from Portugal. Demonstrates 
+        autonomous decision-making, cross-border financial management, and multilingual client 
+        communication — skills that transfer directly to independent research.
+      </div>
+      <div class="exp-tags">
+        <span class="tag-pill">Remote Operations</span>
+        <span class="tag-pill">Airbnb</span>
+        <span class="tag-pill">Cross-border Management</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="section-tag">// open-source research</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-sub">Research-grounded implementations built publicly — addressing real gaps in published agricultural robotics work.</p>
+  <div class="projects-list">
+
+    <div class="project-card featured">
+      <div>
+        <div class="project-title">Forestry Trunk Segmentation — YOLOv11</div>
+        <div class="project-desc">
+          Direct extension of Da Silva et al. (2024) from TRIBE Lab / INESC TEC, targeting 
+          the segmentation F1 gap reported in their ForTrunkDet2022 benchmark. Uses YOLOv11 
+          instance segmentation to improve trunk localization accuracy for autonomous forestry 
+          robots operating in unstructured environments. Addresses an open challenge in 
+          TRIBE Lab's own published results.
+        </div>
+        <div class="project-meta">
+          <div class="meta-item"><span>Dataset: </span>ForTrunkDet2022 (Zenodo)</div>
+          <div class="meta-item"><span>Model: </span>YOLOv11</div>
+          <div class="meta-item"><span>Extends: </span>Da Silva et al. (2024)</div>
+          <div class="meta-item"><span>Status: </span>In Progress</div>
+        </div>
+        <div class="exp-tags">
+          <span class="tag-pill green">Featured</span>
+          <span class="tag-pill">Instance Segmentation</span>
+          <span class="tag-pill">YOLOv11</span>
+          <span class="tag-pill">Forestry Robotics</span>
+          <span class="tag-pill">PyTorch</span>
+          <span class="tag-pill">TRIBE Lab Gap</span>
+        </div>
+      </div>
+      <div class="project-badge">⭐ FEATURED</div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-title">Plant Disease Detection — MobileNetV2</div>
+        <div class="project-desc">
+          Transfer learning pipeline for 38-class plant disease classification on PlantVillage. 
+          Achieves ~92% validation accuracy with MobileNetV2 fine-tuning. Lightweight enough 
+          for edge deployment on farm-embedded hardware. Full code, training logs, and results 
+          published openly on GitHub.
+        </div>
+        <div class="project-meta">
+          <div class="meta-item"><span>Dataset: </span>PlantVillage (54,000+ images)</div>
+          <div class="meta-item"><span>Model: </span>MobileNetV2</div>
+          <div class="meta-item"><span>Accuracy: </span>~92% Validation</div>
+        </div>
+        <div class="exp-tags">
+          <span class="tag-pill green">Complete</span>
+          <span class="tag-pill">Classification</span>
+          <span class="tag-pill">Transfer Learning</span>
+          <span class="tag-pill">Edge-deployable</span>
+          <span class="tag-pill">TensorFlow</span>
+          <a href="https://github.com/Mohamed-Elareef/plant-disease-detection" class="tag-pill green" style="text-decoration:none;" target="_blank">→ GitHub</a>
+        </div>
+      </div>
+      <div class="project-badge">✓ COMPLETE</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── RESEARCH INTERESTS ── -->
+<section id="research">
+  <div class="section-tag">// focus areas</div>
+  <h2 class="section-title">Research Interests</h2>
+  <p class="section-sub">Computational approaches to agricultural challenges — where solid engineering meets field robotics and machine perception.</p>
+  <div class="interests-grid">
+    <div class="interest-card">
+      <div class="interest-icon">🌲</div>
+      <div class="interest-title">Forestry Perception</div>
+      <div class="interest-desc">Instance segmentation and 3D localization of tree trunks for autonomous forestry robots — directly extending TRIBE Lab / INESC TEC published benchmarks.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">🌿</div>
+      <div class="interest-title">Plant Disease Detection</div>
+      <div class="interest-desc">Deep learning–based classification enabling early crop disease intervention and reduced pesticide use in precision agriculture deployments.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">🤖</div>
+      <div class="interest-title">Agricultural Robotics</div>
+      <div class="interest-desc">Autonomous navigation and manipulation in unstructured field environments — robotic pollination, precision spraying, and fruit detection/harvesting.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">👁️</div>
+      <div class="interest-title">Computer Vision</div>
+      <div class="interest-desc">Object detection, semantic and instance segmentation, and sensor fusion for real-time scene understanding in agricultural and forestry settings.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">📈</div>
+      <div class="interest-title">Predictive Modeling</div>
+      <div class="interest-desc">ML-based time-series forecasting applied to agricultural yields and market dynamics — MSc thesis focused on deep learning for stock price prediction.</div>
+    </div>
+    <div class="interest-card">
+      <div class="interest-icon">⚙️</div>
+      <div class="interest-title">Edge Deployment</div>
+      <div class="interest-desc">Compressing and optimizing models (MobileNet, YOLO variants) for deployment on resource-constrained embedded systems in field environments.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-tag">// technical stack</div>
+  <h2 class="section-title">Skills</h2>
+  <p class="section-sub">Rare combination: production software engineering depth plus applied AI research skills.</p>
+
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group-title">AI / Computer Vision</div>
+      <div class="skill-item"><span class="skill-name">PyTorch / TensorFlow</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">YOLO (v8 / v11)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">OpenCV</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Transfer Learning</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">scikit-learn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+    </div>
+    <div>
+      <div class="skill-group-title">Backend Engineering</div>
+      <div class="skill-item"><span class="skill-name">PHP / Laravel</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Symfony / Django</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">FastAPI / Flask</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">MySQL / PostgreSQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+    </div>
+    <div>
+      <div class="skill-group-title">Engineering Tools</div>
+      <div class="skill-item"><span class="skill-name">Linux / Bash</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Git / GitHub</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Docker</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Vue.js</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">REST API Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+    </div>
+    <div>
+      <div class="skill-group-title">Research Skills</div>
+      <div class="skill-item"><span class="skill-name">Literature Review</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Dataset Curation</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Experiment Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Technical Writing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Reproducible Pipelines</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="skill-group-title" style="margin-top:2.5rem;margin-bottom:1rem;">Languages</div>
+    <div class="lang-grid">
+      <div class="lang-card"><div class="lang-name">Arabic</div><div class="lang-level">Native</div></div>
+      <div class="lang-card"><div class="lang-name">English</div><div class="lang-level">Professional · C1+</div></div>
+      <div class="lang-card"><div class="lang-name">Portuguese</div><div class="lang-level">Professional · B2</div></div>
+      <div class="lang-card"><div class="lang-name">French</div><div class="lang-level">Intermediate · B1</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ── -->
+<section id="education">
+  <div class="section-tag">// academic background</div>
+  <h2 class="section-title">Education</h2>
+  <p class="section-sub">Formal academic training in AI built on top of a long engineering career — giving the research a practical anchor.</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">2022 – 2024</div>
+      <div class="tl-degree">Master of Science — Artificial Intelligence</div>
+      <div class="tl-place">Cairo University · Egypt</div>
+      <div class="tl-note">
+        Research focus: applications of deep learning to time-series forecasting, 
+        specifically stock price prediction using recurrent and attention-based architectures. 
+        Concurrent development of computer vision skills applied to agricultural and medical imaging domains.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">Before 2015</div>
+      <div class="tl-degree">Bachelor's Degree — Computer Science / Software Engineering</div>
+      <div class="tl-place">Egypt</div>
+      <div class="tl-note">
+        Foundations in algorithms, data structures, software engineering, and applied mathematics. 
+        Starting point for 8+ years of professional backend development.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="section-tag">// get in touch</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="section-title">Open to PhD &amp;<br>Research Positions</h2>
+      <p class="section-sub" style="margin-bottom:0">
+        Actively seeking funded PhD or researcher positions in agricultural robotics and AI 
+        in Europe. Strong preference for labs working on autonomous field systems, 
+        plant phenotyping, and precision agriculture — particularly INESC TEC / TRIBE Lab 
+        and EU-funded programmes like AIGreenBots.
+        Based in Lisbon, Portugal. Open to relocation anywhere in Europe.
+      </p>
+      <div class="contact-note">
+        💡 Currently building proof-of-concept work that directly addresses open gaps in 
+        TRIBE Lab's published research. The forestry trunk segmentation project is designed 
+        to demonstrate research fit before formal contact — not after.
+      </div>
+    </div>
+    <div>
+      <div class="contact-links">
+        <a href="https://github.com/Mohamed-Elareef" class="contact-link" target="_blank">
+          <span class="contact-link-icon">⌥</span>
+          <div><span>github.com/Mohamed-Elareef</span><span class="contact-link-label">Open-source projects & reproducible code</span></div>
+        </a>
+        <a href="https://www.kaggle.com/mohamedelareef" class="contact-link" target="_blank">
+          <span class="contact-link-icon">📊</span>
+          <div><span>kaggle.com/mohamedelareef</span><span class="contact-link-label">Datasets, notebooks & experiment results</span></div>
+        </a>
+        <a href="mailto:m.a.elareef@gmail.com" class="contact-link">
+          <span class="contact-link-icon">✉</span>
+          <div><span>m.a.elareef@gmail.com</span><span class="contact-link-label">Research inquiries & collaboration</span></div>
+        </a>
+        <a href="tel:+351920263770" class="contact-link">
+          <span class="contact-link-icon">📞</span>
+          <div><span>+351 920 263 770</span><span class="contact-link-label">Lisbon, Portugal</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/mohamedelareef" class="contact-link" target="_blank">
+          <span class="contact-link-icon">in</span>
+          <div><span>LinkedIn Profile</span><span class="contact-link-label">Professional network</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Mohamed Elareef · <span>m.a.elareef@gmail.com</span> · +351 920 263 770</div>
+  <div>Lisbon, <span>Portugal</span> · EU Work Permit · Open to relocation</div>
+</footer>
+
+<script>
+  const lines = [
+    "$ python train.py --model yolov11 --dataset ForTrunkDet2022",
+    "$ git push  # extending Da Silva et al. (2024) · TRIBE Lab",
+    "$ accuracy: 92%  # plant-disease-detection · PlantVillage",
+    "$ 8yrs PHP/Laravel → MSc AI → Agricultural Robotics PhD",
+    "$ Seeking funded PhD position · Europe · 2025",
+  ];
+  let li=0,ci=0,del=false;
+  const el=document.getElementById('typed-text');
+  function type(){
+    const cur=lines[li];
+    if(!del){ el.textContent=cur.slice(0,++ci); if(ci===cur.length){del=true;setTimeout(type,2400);return} }
+    else { el.textContent=cur.slice(0,--ci); if(ci===0){del=false;li=(li+1)%lines.length} }
+    setTimeout(type,del?25:58);
+  }
+  type();
+
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.style.opacity='1'}),{threshold:0.08});
+  document.querySelectorAll('.interest-card,.project-card,.timeline-item,.exp-card,.lang-card').forEach(el=>{
+    el.style.opacity='0'; el.style.transition='opacity .55s ease'; obs.observe(el);
+  });
+</script>
+</body>
+</html>
