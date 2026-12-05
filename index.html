@@ -1,623 +1,334 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohamed Elareef — AI Researcher · Decision Layer &amp; Company Brain</title>
+<title>Mohamed Elareef — AI &amp; Automation Engineer</title>
+<meta name="description" content="Mohamed Elareef — AI & Automation Engineer in Lisbon. AI agents, automation platforms, applied AI research and AI governance.">
+<meta property="og:title" content="Mohamed Elareef — AI &amp; Automation Engineer">
+<meta property="og:description" content="AI agents, automation platforms, applied AI research and AI governance.">
+<meta property="og:url" content="https://mohamed-elareef.github.io">
+<meta name="theme-color" content="#09090B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg:#0B1A10; --bg2:#101F15; --bg3:#152A1B; --border:#1E3524;
-    --green:#4ADE80; --green-dim:#2D7A4A; --text:#E8F0EA; --muted:#7A9A82;
-    --accent2:#A3E4B0; --mono:'JetBrains Mono',monospace;
-    --sans:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#09090B;--bg2:#111114;--card:#131317;--line:#24242B;--line2:#33333C;--text:#E7E7EA;--muted:#9A9AA6;--dim:#6B6B76;
+    --a1:#7C9CFF;--a2:#B48CFF;--ok:#5EE3A1;--warn:#F5B860;
+    --sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--ar:'IBM Plex Sans Arabic',system-ui,sans-serif}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html[lang=ar] body{font-family:var(--ar);font-size:17.5px}
+  html[lang=en] .ar,html[lang=ar] .en{display:none!important}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 1.5rem}
+  .grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* background */
+  .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(600px 400px at 85% -5%,rgba(124,156,255,.16),transparent 70%),radial-gradient(500px 380px at 5% 30%,rgba(180,140,255,.09),transparent 70%)}
+  .bgfx::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:linear-gradient(to bottom,#000,transparent 70%)}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--mono);font-weight:500;font-size:.95rem;letter-spacing:-.01em}
+  .logo b{color:var(--a1);font-weight:500}
+  .links{display:flex;gap:1.7rem;align-items:center;list-style:none;font-size:.9rem}
+  .links a{color:var(--muted);transition:color .2s} .links a:hover{color:#fff}
+  .lang{border:1px solid var(--line2);background:transparent;color:var(--text);border-radius:999px;padding:.32rem .95rem;font:inherit;font-size:.84rem;cursor:pointer}
+  .lang:hover{border-color:var(--a1)}
+
+  /* hero */
+  .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+  .hgrid h1{font-size:clamp(2.4rem,4.8vw,4.2rem)}
+  html[lang=ar] .role{font-family:var(--ar)}
+  .viz{direction:ltr;position:relative;border:1px solid var(--line);border-radius:20px;background:radial-gradient(circle at 50% 45%,rgba(124,156,255,.10),transparent 60%),rgba(255,255,255,.015);padding:1rem;overflow:hidden}
+  .viz svg{width:100%;height:auto;display:block}
+  .viz .nd rect{fill:#141419;stroke:#2E2E38}
+  .viz .nd text{fill:#C9C9D1;font-family:var(--mono);font-size:11px}
+  .viz .nd .k{fill:#6B6B76;font-size:9px}
+  .viz .ed{fill:none;stroke:#2A2A34;stroke-width:1.4}
+  .viz .fl{fill:none;stroke:url(#gr);stroke-width:1.6;stroke-dasharray:6 10;animation:flow 1.2s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-32}}
+  .viz .ring{transform-origin:280px 200px;animation:spin 14s linear infinite}
+  .viz .ring2{transform-origin:280px 200px;animation:spin 22s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .viz .core{animation:glow 2.4s ease-in-out infinite}
+  @keyframes glow{50%{opacity:.55}}
+  .viz .ok rect{stroke:rgba(94,227,161,.5)}
+  .log{font-family:var(--mono);font-size:.74rem;color:var(--muted);border-top:1px solid var(--line);margin-top:.6rem;padding-top:.7rem;height:2.9em;overflow:hidden;direction:ltr;text-align:left}
+  .log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:in .4s ease}
+  .log b{color:var(--ok);font-weight:500} .log i{color:var(--a1);font-style:normal}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  header{padding:7rem 0 5rem}
+  .avail{display:inline-flex;align-items:center;gap:.55rem;font-size:.8rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:.35rem .9rem;margin-bottom:2rem;background:rgba(255,255,255,.02)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(94,227,161,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(94,227,161,0)}100%{box-shadow:0 0 0 0 rgba(94,227,161,0)}}
+  h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:800;line-height:1.04;letter-spacing:-.035em;max-width:980px}
+  html[lang=ar] h1{line-height:1.3;letter-spacing:0;font-weight:700}
+  .role{font-family:var(--mono);color:var(--muted);font-size:clamp(.95rem,1.6vw,1.1rem);margin:1.6rem 0 1.2rem;min-height:1.8em}
+  .role .cur{display:inline-block;width:.55em;height:1.05em;background:var(--a1);vertical-align:-.15em;margin-inline-start:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .lede{max-width:660px;color:var(--muted);font-size:1.08rem}
+  .btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.4rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.45rem;border-radius:10px;font-weight:600;font-size:.94rem;transition:all .2s}
+  .btn.p{background:#fff;color:#09090B} .btn.p:hover{background:var(--a1)}
+  .btn.g{border:1px solid var(--line2);color:var(--text)} .btn.g:hover{border-color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:4.5rem;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.015)}
+  .stat{padding:1.4rem 1.5rem;border-inline-end:1px solid var(--line)} .stat:last-child{border:0}
+  .stat .v{font-size:1.9rem;font-weight:700;letter-spacing:-.02em}
+  .stat .l{color:var(--dim);font-size:.82rem}
+
+  section{padding:5.5rem 0}
+  .tag{font-family:var(--mono);font-size:.78rem;color:var(--a1);margin-bottom:.8rem}
+  h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:.9rem}
+  html[lang=ar] h2{letter-spacing:0;line-height:1.35}
+  .sub{color:var(--muted);max-width:680px;margin-bottom:2.8rem}
+
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .cap{background:var(--bg2);padding:2rem;transition:background .25s;position:relative}
+  .cap:hover{background:#16161B}
+  .cap .ic{font-family:var(--mono);font-size:.8rem;color:var(--dim);margin-bottom:1.4rem}
+  .cap h3{font-size:1.15rem;font-weight:600;margin-bottom:.5rem;color:#fff}
+  .cap p{color:var(--muted);font-size:.94rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
+  .chip{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:.15rem .5rem}
+
+  /* focus */
+  .focus{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem}
+  .fcard{border:1px solid var(--line);border-radius:16px;padding:2.2rem;background:linear-gradient(160deg,rgba(124,156,255,.08),rgba(180,140,255,.03) 40%,var(--card) 70%);position:relative;overflow:hidden}
+  .fcard.s{background:var(--card)}
+  .pill{display:inline-block;line-height:1.5;width:auto;font-size:.74rem;font-weight:600;border-radius:999px;padding:.22rem .7rem;margin-bottom:1.1rem}
+  .pill.pw{color:var(--warn);background:rgba(245,184,96,.1)} .pill.b{color:var(--a1);background:rgba(124,156,255,.1)}
+  .fcard h3{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.6rem;color:#fff}
+  .fcard p{color:var(--muted)}
+  .fcard .more{display:inline-block;margin-top:1.2rem;font-weight:600;font-size:.92rem;color:var(--a1)}
+  .stack{display:grid;gap:1.2rem}
+
+  /* work */
+  .work{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .w{border:1px solid var(--line);border-radius:16px;padding:1.8rem;background:var(--card);transition:border-color .25s,transform .25s}
+  .w:hover{border-color:var(--line2);transform:translateY(-2px)}
+  .w .top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.8rem;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+  .w h3{font-size:1.12rem;font-weight:600;color:#fff;margin-bottom:.45rem}
+  .w p{color:var(--muted);font-size:.94rem}
+  .w .lnk{display:inline-block;margin-top:.9rem;font-size:.86rem;color:var(--a1);font-weight:500}
+
+  /* timeline */
+  .tl{border-inline-start:1px solid var(--line2);margin-inline-start:.4rem}
+  .it{position:relative;padding:0 0 2.2rem 2rem}
+  html[lang=ar] .it{padding:0 2rem 2.2rem 0}
+  .it::before{content:"";position:absolute;inset-inline-start:-5px;top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--a1)}
+  .it .when{font-family:var(--mono);font-size:.78rem;color:var(--dim)}
+  .it h4{font-size:1.05rem;color:#fff;font-weight:600;margin-top:.2rem}
+  .it .org{color:var(--a1);font-size:.9rem}
+  .it p{color:var(--muted);font-size:.93rem;margin-top:.3rem;max-width:720px}
+  .two{display:grid;grid-template-columns:1.3fr .9fr;gap:3.5rem}
+  .side{border:1px solid var(--line);border-radius:16px;padding:1.8rem;background:var(--card);align-self:start}
+  .side h4{font-size:.8rem;font-family:var(--mono);color:var(--dim);font-weight:500;margin:1.3rem 0 .6rem} .side h4:first-child{margin-top:0}
+
+  .contact{border:1px solid var(--line2);border-radius:20px;padding:3.5rem;text-align:center;background:radial-gradient(500px 220px at 50% 0%,rgba(124,156,255,.14),transparent 70%),var(--card)}
+  .contact h2{max-width:720px;margin:0 auto .9rem}
+  .contact .sub{margin:0 auto 2.2rem}
+  .contact .btns{justify-content:center;margin-top:0}
+  footer{padding:2.5rem 0;color:var(--dim);font-size:.84rem;border-top:1px solid var(--line);margin-top:4rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media(max-width:880px){
+    .links li:not(:last-child){display:none}
+    .hgrid{grid-template-columns:1fr}
+    .caps,.focus,.work,.two{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)} .stat:nth-child(2){border-inline-end:0} .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    header{padding:4.5rem 0 3rem} section{padding:4rem 0} .contact{padding:2.2rem 1.4rem}
   }
-  html { scroll-behavior: smooth; }
-  body { background:var(--bg); color:var(--text); font-family:var(--body); font-size:16px; line-height:1.6; overflow-x:hidden; }
-
-  /* NAV */
-  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 3rem; background:rgba(11,26,16,0.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
-  .nav-logo { font-family:var(--mono); font-size:.85rem; color:var(--green); letter-spacing:.05em; }
-  .nav-links { display:flex; gap:2rem; list-style:none; }
-  .nav-links a { font-family:var(--sans); font-size:.82rem; font-weight:500; color:var(--muted); text-decoration:none; letter-spacing:.04em; text-transform:uppercase; transition:color .2s; }
-  .nav-links a:hover { color:var(--green); }
-
-  /* HERO */
-  #hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:8rem 3rem 5rem; position:relative; overflow:hidden; }
-  .hero-grid-bg { position:absolute; inset:0; opacity:.04; background-image:linear-gradient(var(--green) 1px,transparent 1px),linear-gradient(90deg,var(--green) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; }
-  .hero-tag { font-family:var(--mono); font-size:.8rem; color:var(--green); letter-spacing:.12em; text-transform:uppercase; margin-bottom:1.5rem; }
-  .hero-name { font-family:var(--sans); font-size:clamp(2.8rem,6vw,5rem); font-weight:700; line-height:1.05; color:var(--text); margin-bottom:1rem; }
-  .hero-name span { color:var(--green); }
-  .terminal-line { font-family:var(--mono); font-size:clamp(.85rem,1.6vw,1.05rem); color:var(--accent2); margin-bottom:2rem; min-height:1.6em; }
-  .cursor { display:inline-block; width:2px; height:1em; background:var(--green); margin-left:2px; vertical-align:middle; animation:blink .8s step-end infinite; }
-  @keyframes blink { 50%{opacity:0} }
-  .hero-bio { max-width:640px; color:var(--muted); font-size:1.02rem; line-height:1.8; margin-bottom:2.5rem; }
-  .hero-ctas { display:flex; gap:1rem; flex-wrap:wrap; }
-  .btn-primary { padding:.75rem 1.75rem; background:var(--green); color:#0B1A10; font-family:var(--sans); font-weight:600; font-size:.9rem; border:none; border-radius:4px; cursor:pointer; text-decoration:none; transition:background .2s,transform .15s; display:inline-block; }
-  .btn-primary:hover { background:#6EE79A; transform:translateY(-1px); }
-  .btn-secondary { padding:.75rem 1.75rem; background:transparent; color:var(--green); font-family:var(--sans); font-weight:600; font-size:.9rem; border:1.5px solid var(--green-dim); border-radius:4px; cursor:pointer; text-decoration:none; transition:border-color .2s,transform .15s; display:inline-block; }
-  .btn-secondary:hover { border-color:var(--green); transform:translateY(-1px); }
-  .hero-stats { display:flex; gap:3rem; margin-top:4rem; padding-top:2rem; border-top:1px solid var(--border); flex-wrap:wrap; }
-  .stat-val { font-family:var(--sans); font-size:2rem; font-weight:700; color:var(--green); }
-  .stat-label { font-size:.78rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; margin-top:.15rem; }
-
-  /* SHARED */
-  section { padding:6rem 3rem; border-top:1px solid var(--border); }
-  .section-tag { font-family:var(--mono); font-size:.72rem; color:var(--green); letter-spacing:.14em; text-transform:uppercase; margin-bottom:.75rem; }
-  .section-title { font-family:var(--sans); font-size:clamp(1.6rem,3vw,2.4rem); font-weight:700; margin-bottom:1rem; color:var(--text); }
-  .section-sub { color:var(--muted); max-width:580px; font-size:1rem; margin-bottom:3rem; line-height:1.75; }
-
-  /* JOURNEY / TRANSITION */
-  #journey { background:var(--bg2); }
-  .journey-columns { display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:center; }
-  .journey-side { padding:2rem; }
-  .journey-side.left { background:var(--bg3); border:1px solid var(--border); border-radius:8px 0 0 8px; }
-  .journey-side.right { background:var(--bg3); border:1px solid var(--border); border-radius:0 8px 8px 0; border-left:none; }
-  .journey-arrow { width:56px; display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:0 .5rem; }
-  .arrow-line { width:1px; flex:1; min-height:40px; background:var(--green-dim); }
-  .arrow-icon { color:var(--green); font-size:1.4rem; line-height:1; }
-  .journey-label { font-family:var(--mono); font-size:.7rem; color:var(--green); letter-spacing:.1em; text-transform:uppercase; margin-bottom:.75rem; }
-  .journey-title { font-family:var(--sans); font-weight:700; font-size:1.1rem; color:var(--text); margin-bottom:.6rem; }
-  .journey-items { list-style:none; display:flex; flex-direction:column; gap:.4rem; }
-  .journey-items li { font-size:.88rem; color:var(--muted); display:flex; align-items:baseline; gap:.5rem; }
-  .journey-items li::before { content:'—'; color:var(--green-dim); flex-shrink:0; }
-  .journey-bridge { margin-top:2.5rem; padding:1.25rem 1.5rem; background:rgba(74,222,128,.06); border:1px solid rgba(74,222,128,.18); border-radius:6px; font-size:.9rem; color:var(--accent2); line-height:1.7; }
-
-  /* EXPERIENCE */
-  .exp-list { display:flex; flex-direction:column; gap:1.25rem; }
-  .exp-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1.75rem; transition:border-color .2s; }
-  .exp-card:hover { border-color:var(--green-dim); }
-  .exp-card.current { border-left:3px solid var(--green); }
-  .exp-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; margin-bottom:.6rem; }
-  .exp-title { font-family:var(--sans); font-weight:600; font-size:1.02rem; color:var(--text); }
-  .exp-company { font-size:.88rem; color:var(--green); margin-top:.1rem; }
-  .exp-date { font-family:var(--mono); font-size:.75rem; color:var(--muted); white-space:nowrap; background:var(--bg3); padding:.25rem .6rem; border-radius:3px; border:1px solid var(--border); }
-  .exp-desc { font-size:.9rem; color:var(--muted); line-height:1.72; }
-  .exp-tags { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.85rem; }
-  .tag-pill { font-family:var(--mono); font-size:.7rem; background:var(--bg3); border:1px solid var(--border); color:var(--muted); padding:.18rem .5rem; border-radius:3px; }
-  .tag-pill.green { color:var(--green); border-color:var(--green-dim); background:rgba(74,222,128,.07); }
-
-  /* PROJECTS */
-  .projects-list { display:flex; flex-direction:column; gap:1.5rem; }
-  .project-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:2rem; display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:start; transition:border-color .2s; }
-  .project-card:hover { border-color:var(--green-dim); }
-  .project-card.featured { border-color:var(--green-dim); border-left:3px solid var(--green); }
-  .project-badge { font-family:var(--mono); font-size:.68rem; color:var(--green); background:rgba(74,222,128,.1); border:1px solid rgba(74,222,128,.25); padding:.22rem .55rem; border-radius:3px; white-space:nowrap; letter-spacing:.06em; }
-  .project-title { font-family:var(--sans); font-size:1.08rem; font-weight:600; color:var(--text); margin-bottom:.35rem; }
-  .project-desc { font-size:.9rem; color:var(--muted); line-height:1.72; margin-bottom:.9rem; }
-  .project-meta { display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom:.9rem; }
-  .meta-item { font-family:var(--mono); font-size:.76rem; color:var(--accent2); }
-  .meta-item span { color:var(--muted); }
-
-  /* SKILLS */
-  .skills-layout { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:2rem; }
-  .skill-group-title { font-family:var(--sans); font-size:.82rem; font-weight:600; color:var(--green); text-transform:uppercase; letter-spacing:.08em; margin-bottom:.9rem; }
-  .skill-item { display:flex; align-items:center; justify-content:space-between; padding:.45rem 0; border-bottom:1px solid var(--border); }
-  .skill-name { font-size:.88rem; color:var(--text); }
-  .skill-bar-wrap { width:72px; height:3px; background:var(--border); border-radius:2px; }
-  .skill-bar { height:100%; background:var(--green); border-radius:2px; }
-
-  /* LANGUAGES */
-  .lang-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-top:2.5rem; }
-  .lang-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1.1rem 1.25rem; }
-  .lang-name { font-family:var(--sans); font-weight:600; font-size:.92rem; color:var(--text); margin-bottom:.25rem; }
-  .lang-level { font-family:var(--mono); font-size:.72rem; color:var(--green); }
-
-  /* EDUCATION */
-  .timeline { position:relative; padding-left:2rem; }
-  .timeline::before { content:''; position:absolute; left:0; top:.5rem; bottom:.5rem; width:1px; background:var(--border); }
-  .timeline-item { position:relative; margin-bottom:2.5rem; }
-  .timeline-dot { position:absolute; left:-2.4rem; top:.35rem; width:10px; height:10px; border-radius:50%; background:var(--green); border:2px solid var(--bg); box-shadow:0 0 0 2px var(--green-dim); }
-  .tl-date { font-family:var(--mono); font-size:.76rem; color:var(--green); margin-bottom:.25rem; }
-  .tl-degree { font-family:var(--sans); font-weight:600; font-size:1rem; color:var(--text); }
-  .tl-place { font-size:.88rem; color:var(--muted); margin-bottom:.35rem; }
-  .tl-note { font-size:.86rem; color:var(--muted); line-height:1.65; }
-
-  /* RESEARCH */
-  .interests-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.25rem; }
-  .interest-card { background:var(--bg2); border:1px solid var(--border); border-radius:8px; padding:1.6rem; transition:border-color .2s,transform .2s; }
-  .interest-card:hover { border-color:var(--green-dim); transform:translateY(-3px); }
-  .interest-icon { font-size:1.6rem; margin-bottom:.85rem; }
-  .interest-title { font-family:var(--sans); font-weight:600; font-size:.97rem; color:var(--text); margin-bottom:.4rem; }
-  .interest-desc { font-size:.87rem; color:var(--muted); line-height:1.65; }
-
-  /* CONTACT */
-  #contact { background:var(--bg2); }
-  .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
-  .contact-links { display:flex; flex-direction:column; gap:.9rem; margin-top:1.5rem; }
-  .contact-link { display:flex; align-items:center; gap:.85rem; padding:.9rem 1.15rem; background:var(--bg3); border:1px solid var(--border); border-radius:6px; text-decoration:none; color:var(--text); font-size:.9rem; transition:border-color .2s,transform .15s; }
-  .contact-link:hover { border-color:var(--green-dim); transform:translateX(4px); }
-  .contact-link-icon { font-size:1rem; min-width:1.4rem; text-align:center; }
-  .contact-link-label { color:var(--muted); font-size:.76rem; display:block; }
-  .contact-note { background:var(--bg3); border:1px solid var(--border); border-left:3px solid var(--green); border-radius:6px; padding:1.4rem; font-size:.88rem; color:var(--muted); line-height:1.72; margin-top:2rem; }
-
-  footer { padding:2rem 3rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:.76rem; color:var(--muted); flex-wrap:wrap; gap:.5rem; }
-  footer span { color:var(--green); }
-
-  @media(max-width:768px){
-    nav{padding:1rem 1.5rem}
-    .nav-links{display:none}
-    #hero,section{padding:5rem 1.5rem 3rem}
-    .hero-stats{gap:1.5rem}
-    .contact-grid{grid-template-columns:1fr;gap:2rem}
-    .project-card{grid-template-columns:1fr}
-    .journey-columns{grid-template-columns:1fr;gap:1rem}
-    .journey-side.left{border-radius:8px}
-    .journey-side.right{border-radius:8px;border-left:1px solid var(--border)}
-    .journey-arrow{flex-direction:row;width:auto;padding:.5rem 0}
-    .arrow-line{width:40px;height:1px;min-height:unset}
-    footer{flex-direction:column;text-align:center}
-  }
-  @media(prefers-reduced-motion:reduce){ .cursor{animation:none} *{transition:none!important} }
+  @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.dot,.role .cur{animation:none}}
 </style>
 </head>
 <body>
+<div class="bgfx"></div>
 
-<nav>
-  <div class="nav-logo">ME.research</div>
-  <ul class="nav-links">
-    <li><a href="#journey">Journey</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#writing">Research &amp; Writing</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
+<nav><div class="wrap">
+  <a class="logo" href="#">mohamed<b>.elareef</b></a>
+  <ul class="links">
+    <li><a href="#what"><span class="en">What I do</span><span class="ar">بعمل إيه</span></a></li>
+    <li><a href="#focus"><span class="en">Current focus</span><span class="ar">تركيزي الحالي</span></a></li>
+    <li><a href="#work"><span class="en">Work</span><span class="ar">أعمال</span></a></li>
+    <li><a href="#experience"><span class="en">Experience</span><span class="ar">الخبرة</span></a></li>
+    <li><a href="#contact"><span class="en">Contact</span><span class="ar">تواصل</span></a></li>
+    <li><button class="lang" id="langBtn" type="button">العربية</button></li>
   </ul>
-</nav>
+</div></nav>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-tag">// Software Engineer → AI Researcher · Decision Layer &amp; Company Brain · Lisbon, Portugal</div>
-  <h1 class="hero-name">Mohamed<br><span>Elareef</span></h1>
-  <div class="terminal-line"><span id="typed-text"></span><span class="cursor"></span></div>
-  <p class="hero-bio">
-    8+ years as a software engineer (PHP · Laravel · Python · Full Stack), followed by an 
-    MSc in Artificial Intelligence with a research focus on predictive modeling and deep learning. 
-    Now researching how organisations turn AI from scattered tools into a decision layer — 
-    the "Company Brain" that connects data, people and decisions. I write openly about what 
-    I learn, and earlier built open-source computer-vision work in agricultural AI.
+<header><div class="wrap">
+  <div class="hgrid"><div>
+  <div class="avail"><span class="dot"></span><span class="en">Lisbon, Portugal · open to collaboration</span><span class="ar">لشبونة، البرتغال · متاح للتعاون</span></div>
+  <h1>
+    <span class="en">I build <span class="grad">AI systems</span><br>that do real work.</span>
+    <span class="ar">أبني <span class="grad">أنظمة ذكاء اصطناعي</span><br>بتشتغل شغل حقيقي.</span>
+  </h1>
+  <div class="role"><span id="typed"></span><span class="cur"></span></div>
+  <p class="lede">
+    <span class="en">Mohamed Elareef — AI &amp; Automation Engineer. Eight years of software engineering, an MSc in Artificial Intelligence, and a focus on turning AI from demos into dependable systems: agents, automation platforms, applied research and the governance that keeps them accountable.</span>
+    <span class="ar">محمد العريف — مهندس ذكاء اصطناعي وأتمتة. ثماني سنين في هندسة البرمجيات، وماجستير في الذكاء الاصطناعي، وتركيز على تحويل الذكاء الاصطناعي من عروض تجريبية لأنظمة يُعتمد عليها: وكلاء ذكيين، منصات أتمتة، بحث تطبيقي، والحوكمة اللي بتخليها مسؤولة.</span>
   </p>
-  <div class="hero-ctas">
-    <a href="#writing" class="btn-primary">Read My Research</a>
-    <a href="mailto:m.a.elareef@gmail.com" class="btn-secondary">Get in Touch</a>
+  <div class="btns">
+    <a href="#work" class="btn p"><span class="en">See my work</span><span class="ar">شوف أعمالي</span> →</a>
+    <a href="#contact" class="btn g"><span class="en">Get in touch</span><span class="ar">تواصل معي</span></a>
   </div>
-  <div class="hero-stats">
-    <div><div class="stat-val">8+</div><div class="stat-label">Years<br>Engineering</div></div>
-    <div><div class="stat-val">MSc</div><div class="stat-label">Artificial<br>Intelligence</div></div>
-    <div><div class="stat-val">92%</div><div class="stat-label">Val. Accuracy<br>PlantVillage</div></div>
-    <div><div class="stat-val">4</div><div class="stat-label">Languages<br>Spoken</div></div>
   </div>
-</section>
-
-<!-- ── JOURNEY ── -->
-<section id="journey">
-  <div class="section-tag">// professional transition</div>
-  <h2 class="section-title">From Engineering to Research</h2>
-  <p class="section-sub">A deliberate pivot — using a decade of software engineering as the foundation for applied AI research in agricultural robotics.</p>
-
-  <div class="journey-columns">
-    <div class="journey-side left">
-      <div class="journey-label">2015 → 2023</div>
-      <div class="journey-title">Software Engineer</div>
-      <ul class="journey-items">
-        <li>PHP Backend Development — 8 years</li>
-        <li>Laravel Framework — 6 years</li>
-        <li>Full Stack (Vue.js + Laravel)</li>
-        <li>Symfony, Django, FastAPI, Flask</li>
-        <li>Python Development — 2 years</li>
-        <li>Production systems, APIs, databases</li>
-      </ul>
-    </div>
-    <div class="journey-arrow">
-      <div class="arrow-line"></div>
-      <div class="arrow-icon">→</div>
-      <div class="arrow-line"></div>
-    </div>
-    <div class="journey-side right">
-      <div class="journey-label">2022 → Present</div>
-      <div class="journey-title">AI Researcher</div>
-      <ul class="journey-items">
-        <li>MSc in AI — Cairo University</li>
-        <li>Thesis: Stock price prediction with Deep Learning</li>
-        <li>Computer vision for agricultural robotics</li>
-        <li>Plant disease detection (92% accuracy)</li>
-        <li>Forestry trunk segmentation — YOLOv11</li>
-        <li>Research collaboration with Turkish university</li>
-      </ul>
-    </div>
+  <div class="viz"><svg viewBox="0 0 560 400" aria-hidden="true"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#7C9CFF"/><stop offset="1" stop-color="#B48CFF"/></linearGradient><radialGradient id="cg"><stop offset="0" stop-color="#7C9CFF" stop-opacity=".9"/><stop offset=".6" stop-color="#B48CFF" stop-opacity=".25"/><stop offset="1" stop-color="#B48CFF" stop-opacity="0"/></radialGradient></defs><path id="pa" class="ed" d="M118 79 C190 79,200 175,236 190"/><path class="fl" d="M118 79 C190 79,200 175,236 190"/><path id="pb" class="ed" d="M118 199 L232 200"/><path class="fl" d="M118 199 L232 200"/><path id="pc" class="ed" d="M118 319 C190 319,200 225,236 210"/><path class="fl" d="M118 319 C190 319,200 225,236 210"/><path id="pd" class="ed" d="M324 190 C360 175,370 99,412 99"/><path class="fl" d="M324 190 C360 175,370 99,412 99"/><path id="pe" class="ed" d="M324 210 C360 225,370 299,412 299"/><path class="fl" d="M324 210 C360 225,370 299,412 299"/><path id="pf" class="ed" d="M490 118 L490 280"/><path class="fl" d="M490 118 L490 280"/><circle r="3.2" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#pa"/></animateMotion></circle><circle r="3.2" fill="#fff"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#pb"/></animateMotion></circle><circle r="3.2" fill="#fff"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pc"/></animateMotion></circle><circle r="3.2" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#pd"/></animateMotion></circle><circle r="3.2" fill="#fff"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#pe"/></animateMotion></circle><circle r="3.2" fill="#fff"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pf"/></animateMotion></circle><circle cx="280" cy="200" r="70" fill="url(#cg)" class="core"/><circle cx="280" cy="200" r="52" fill="none" stroke="#7C9CFF" stroke-opacity=".5" stroke-dasharray="3 7" class="ring"/><circle cx="280" cy="200" r="62" fill="none" stroke="#B48CFF" stroke-opacity=".35" stroke-dasharray="40 14" class="ring2"/><circle cx="280" cy="200" r="34" fill="#0F0F14" stroke="#7C9CFF"/><text x="280" y="197" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="12" font-weight="500">AI</text><text x="280" y="212" text-anchor="middle" fill="#9A9AA6" font-family="JetBrains Mono" font-size="8.5">reason · decide</text><g class="nd "><rect x="20" y="60" width="98" height="38" rx="9"/><text x="32" y="76" class="k">INPUT</text><text x="32" y="90">email / chat</text></g><g class="nd "><rect x="20" y="180" width="98" height="38" rx="9"/><text x="32" y="196" class="k">INPUT</text><text x="32" y="210">web · APIs</text></g><g class="nd "><rect x="20" y="300" width="98" height="38" rx="9"/><text x="32" y="316" class="k">INPUT</text><text x="32" y="330">data · docs</text></g><g class="nd "><rect x="412" y="80" width="128" height="38" rx="9"/><text x="424" y="96" class="k">AGENT</text><text x="424" y="110">agent · act</text></g><g class="nd ok"><rect x="412" y="280" width="128" height="38" rx="9"/><text x="424" y="296" class="k">CONTROL</text><text x="424" y="310">✓ human approve</text></g><text x="500" y="204" fill="#6B6B76" font-family="JetBrains Mono" font-size="9">loop</text></svg><div class="log" id="log"></div></div>
   </div>
-
-  <div class="journey-bridge">
-    💡 <strong style="color:var(--green)">Why this matters for research:</strong> 
-    The engineering background means I build systems that actually run — reproducible pipelines, 
-    clean codebases, production-ready tools. The AI research focus means I ask the right questions. 
-    Together, that's what agricultural robotics needs: researchers who can implement.
+  <div class="stats">
+    <div class="stat"><div class="v">8+</div><div class="l"><span class="en">years software engineering</span><span class="ar">سنين هندسة برمجيات</span></div></div>
+    <div class="stat"><div class="v">MSc</div><div class="l"><span class="en">Artificial Intelligence</span><span class="ar">ذكاء اصطناعي</span></div></div>
+    <div class="stat"><div class="v">4</div><div class="l"><span class="en">AI domains: business, health, agri, ops</span><span class="ar">مجالات: أعمال، صحة، زراعة، عمليات</span></div></div>
+    <div class="stat"><div class="v">4</div><div class="l"><span class="en">languages spoken</span><span class="ar">لغات</span></div></div>
   </div>
-</section>
+</div></header>
 
-<!-- ── EXPERIENCE ── -->
-<section id="experience">
-  <div class="section-tag">// work history</div>
-  <h2 class="section-title">Experience</h2>
-  <p class="section-sub">From backend engineering in Egypt to technical support for Google's developer ecosystem in Lisbon — a career defined by technical depth and adaptability.</p>
-
-  <div class="exp-list">
-
-    <div class="exp-card current">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">T3 Developer Support Agent — Google Project (AR &amp; UK)</div>
-          <div class="exp-company">Teleperformance Portugal · Lisbon</div>
-        </div>
-        <div class="exp-date">Jun 2025 — Present</div>
-      </div>
-      <div class="exp-desc">
-        Tier-3 technical support for Google Developer Apps, handling the most complex escalations 
-        from the Arabic and UK markets. Requires deep knowledge of Google's developer ecosystem, 
-        diagnostic reasoning under pressure, and communication across languages and cultures. 
-        Selected from a competitive cohort after a structured training programme.
-      </div>
-      <div class="exp-tags">
-        <span class="tag-pill green">Current Role</span>
-        <span class="tag-pill">Google Developer Ecosystem</span>
-        <span class="tag-pill">Technical Escalation T3</span>
-        <span class="tag-pill">AR + UK Markets</span>
-        <span class="tag-pill">Multilingual</span>
-      </div>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">AI Research Collaborator (Voluntary)</div>
-          <div class="exp-company">Recep Tayyip Erdoğan University · Turkey (Remote)</div>
-        </div>
-        <div class="exp-date">Jun 2026</div>
-      </div>
-      <div class="exp-desc">
-        Invited collaborator on a published study in AI-based fetal echocardiography 
-        (cardiac imaging with deep learning). Contributed applied computer vision expertise, 
-        reviewed methodology, and signed a formal collaboration agreement with the research team.
-      </div>
-      <div class="exp-tags">
-        <span class="tag-pill">Medical Imaging AI</span>
-        <span class="tag-pill">Fetal Echocardiography</span>
-        <span class="tag-pill">Published Collaboration</span>
-        <span class="tag-pill">Deep Learning</span>
-      </div>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Senior PHP / Laravel Backend Developer</div>
-          <div class="exp-company">Various companies · Egypt &amp; Remote</div>
-        </div>
-        <div class="exp-date">~2015 — 2023</div>
-      </div>
-      <div class="exp-desc">
-        Eight years building backend systems with PHP and Laravel across multiple companies and 
-        projects. Delivered production APIs, database-driven web applications, and full-stack 
-        systems using Vue.js + Laravel. Also worked with Symfony, Django, FastAPI, and Flask. 
-        Concurrent with MSc studies, developed strong Python skills applied to 
-        data science, machine learning, and deep learning.
-      </div>
-      <div class="exp-tags">
-        <span class="tag-pill">PHP · 8 yrs</span>
-        <span class="tag-pill">Laravel · 6 yrs</span>
-        <span class="tag-pill">Symfony</span>
-        <span class="tag-pill">Django / FastAPI / Flask</span>
-        <span class="tag-pill">Vue.js</span>
-        <span class="tag-pill">Python · 2 yrs</span>
-        <span class="tag-pill">MySQL / PostgreSQL</span>
-      </div>
-    </div>
-
-    <div class="exp-card">
-      <div class="exp-header">
-        <div>
-          <div class="exp-title">Remote Property Manager</div>
-          <div class="exp-company">Self-Employed · Egypt (managed from Lisbon)</div>
-        </div>
-        <div class="exp-date">2024 — Present</div>
-      </div>
-      <div class="exp-desc">
-        Managing residential rental properties remotely via Airbnb from Portugal. Demonstrates 
-        autonomous decision-making, cross-border financial management, and multilingual client 
-        communication — skills that transfer directly to independent research.
-      </div>
-      <div class="exp-tags">
-        <span class="tag-pill">Remote Operations</span>
-        <span class="tag-pill">Airbnb</span>
-        <span class="tag-pill">Cross-border Management</span>
-      </div>
-    </div>
-
+<section id="what"><div class="wrap">
+  <div class="tag rv">// what_i_do</div>
+  <h2 class="rv"><span class="en">From model to production — and to policy.</span><span class="ar">من النموذج للإنتاج — وللسياسات.</span></h2>
+  <p class="sub rv"><span class="en">Six areas I work across. The common thread: AI that is engineered, measured and governed, not just prompted.</span><span class="ar">ست مجالات بشتغل فيها. الخيط المشترك: ذكاء اصطناعي متصمّم ومتقاس ومحكوم، مش مجرد أوامر.</span></p>
+  <div class="caps rv">
+    <div class="cap"><div class="ic">01</div><h3><span class="en">AI Agents &amp; Automation</span><span class="ar">الوكلاء الذكيين والأتمتة</span></h3>
+      <p><span class="en">Agents that act across browsers, APIs and messaging — with human approval where it matters.</span><span class="ar">وكلاء بيشتغلوا عبر المتصفحات والواجهات البرمجية والرسائل — بموافقة بشرية في المواضع المهمة.</span></p>
+      <div class="chips"><span class="chip">MCP</span><span class="chip">n8n</span><span class="chip">Playwright</span><span class="chip">Telegram</span></div></div>
+    <div class="cap"><div class="ic">02</div><h3><span class="en">AI Engineering</span><span class="ar">هندسة الذكاء الاصطناعي</span></h3>
+      <p><span class="en">LLM pipelines, model routing with cost caps, evaluation and fallbacks that keep systems running.</span><span class="ar">خطوط معالجة للنماذج اللغوية، توجيه بين النماذج بحد تكلفة، تقييم، وبدائل تحافظ على استمرار الأنظمة.</span></p>
+      <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Python</span><span class="chip">OpenRouter</span></div></div>
+    <div class="cap"><div class="ic">03</div><h3><span class="en">Company Brain &amp; Decisions</span><span class="ar">عقل الشركة والقرارات</span></h3>
+      <p><span class="en">Connecting data, people and AI into a decision layer that organisations can trust.</span><span class="ar">ربط البيانات والناس والذكاء الاصطناعي في طبقة قرار تقدر المؤسسات تثق فيها.</span></p>
+      <div class="chips"><span class="chip">Enterprise AI</span><span class="chip">Knowledge</span><span class="chip">Research</span></div></div>
+    <div class="cap"><div class="ic">04</div><h3><span class="en">AI Governance</span><span class="ar">حوكمة الذكاء الاصطناعي</span></h3>
+      <p><span class="en">Accountability for AI in companies and at country level — oversight, risk and responsible adoption.</span><span class="ar">مساءلة الذكاء الاصطناعي في الشركات وعلى مستوى الدول — رقابة، مخاطر، وتبنّي مسؤول.</span></p>
+      <div class="chips"><span class="chip">EU AI Act</span><span class="chip">Risk</span><span class="chip">Policy</span></div></div>
+    <div class="cap"><div class="ic">05</div><h3><span class="en">Computer Vision &amp; Robotics</span><span class="ar">الرؤية الحاسوبية والروبوتات</span></h3>
+      <p><span class="en">Detection and segmentation for field robotics, agriculture and medical imaging.</span><span class="ar">كشف وتقسيم الصور للروبوتات الميدانية والزراعة والتصوير الطبي.</span></p>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">YOLO</span><span class="chip">OpenCV</span></div></div>
+    <div class="cap"><div class="ic">06</div><h3><span class="en">Software &amp; Platforms</span><span class="ar">البرمجيات والمنصات</span></h3>
+      <p><span class="en">Production backends, dashboards and APIs — the engineering that makes AI usable.</span><span class="ar">أنظمة خلفية، لوحات تحكم، وواجهات برمجية جاهزة للإنتاج — الهندسة اللي بتخلي الذكاء الاصطناعي قابل للاستخدام.</span></p>
+      <div class="chips"><span class="chip">Laravel</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">Linux</span></div></div>
   </div>
-</section>
+</div></section>
 
-<!-- ── WRITING ── -->
-<section id="writing">
-  <div class="section-tag">// research &amp; writing</div>
-  <h2 class="section-title">Research &amp; Writing</h2>
-  <p class="section-sub">Where to read my work — papers in progress, newsletter issues and visual notes.</p>
-  <div class="projects-list">
-    <div class="project-card featured">
-      <div>
-        <div class="project-title">The Company Brain — research paper</div>
-        <div class="project-desc">
-          A research paper on how organisations can move from isolated AI tools to a shared 
-          decision layer. Details will be published here once the paper has a DOI.
-        </div>
-        <div class="exp-tags"><span class="tag-pill green">In preparation</span><span class="tag-pill">Enterprise AI</span><span class="tag-pill">Decision Making</span></div>
+<section id="focus"><div class="wrap">
+  <div class="tag rv">// current_focus</div>
+  <h2 class="rv"><span class="en">What I'm working on now</span><span class="ar">بشتغل على إيه دلوقتي</span></h2>
+  <p class="sub rv"><span class="en">Research and writing in progress. New pieces are added here as they are published.</span><span class="ar">أبحاث ومقالات قيد العمل. كل جديد بيتضاف هنا أول ما يتنشر.</span></p>
+  <div class="focus rv">
+    <div class="fcard">
+      <span class="pill pw"><span class="en">Research paper · in preparation</span><span class="ar">ورقة بحثية · قيد الإعداد</span></span>
+      <h3><span class="en">The Company Brain</span><span class="ar">عقل الشركة</span></h3>
+      <p><span class="en">Most companies have AI tools; few have a decision layer. This paper studies how organisations move from scattered AI tools to a shared layer that improves real decisions. The full paper will be published here once it has a DOI.</span><span class="ar">معظم الشركات عندها أدوات ذكاء اصطناعي، وقليل منها عنده طبقة قرار. الورقة دي بتدرس إزاي المؤسسات تنتقل من أدوات متفرقة لطبقة مشتركة تحسّن القرارات الحقيقية. الورقة الكاملة هتتنشر هنا أول ما تاخد DOI.</span></p>
+    </div>
+    <div class="stack">
+      <div class="fcard s">
+        <span class="pill b"><span class="en">Newsletter · Issue #1</span><span class="ar">النشرة · العدد 1</span></span>
+        <h3 style="font-size:1.2rem">Decision Layer Notes</h3>
+        <p><span class="en">Short notes on what research says about AI, data and decisions inside companies.</span><span class="ar">ملاحظات قصيرة عن اللي بتقوله الأبحاث عن الذكاء الاصطناعي والبيانات والقرارات جوه الشركات.</span></p>
+        <a class="more" href="https://www.linkedin.com/in/mohamedelareef/recent-activity/all/" target="_blank" rel="noopener"><span class="en">Read on LinkedIn →</span><span class="ar">اقرأ على لينكد إن ←</span></a>
       </div>
-      <div class="project-badge">◷ IN PROGRESS</div>
-    </div>
-    <div class="project-card">
-      <div>
-        <div class="project-title">Decision Layer Notes — newsletter</div>
-        <div class="project-desc">
-          Short notes on what research says about AI, data and decisions inside companies. 
-          Issue #1 and the companion carousel are published on LinkedIn.
-        </div>
-        <div class="exp-tags"><span class="tag-pill green">Issue #1</span>
-          <a href="https://www.linkedin.com/in/mohamedelareef/recent-activity/all/" class="tag-pill green" style="text-decoration:none;" target="_blank">→ Read on LinkedIn</a></div>
-      </div>
-      <div class="project-badge">✎ ONGOING</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <div class="section-tag">// open-source research</div>
-  <h2 class="section-title">Projects</h2>
-  <p class="section-sub">Research-grounded implementations built publicly — addressing real gaps in published agricultural robotics work.</p>
-  <div class="projects-list">
-
-    <div class="project-card featured">
-      <div>
-        <div class="project-title">Forestry Trunk Segmentation — YOLOv11</div>
-        <div class="project-desc">
-          Direct extension of Da Silva et al. (2024) from TRIBE Lab / INESC TEC, targeting 
-          the segmentation F1 gap reported in their ForTrunkDet2022 benchmark. Uses YOLOv11 
-          instance segmentation to improve trunk localization accuracy for autonomous forestry 
-          robots operating in unstructured environments. Addresses an open challenge in 
-          TRIBE Lab's own published results.
-        </div>
-        <div class="project-meta">
-          <div class="meta-item"><span>Dataset: </span>ForTrunkDet2022 (Zenodo)</div>
-          <div class="meta-item"><span>Model: </span>YOLOv11</div>
-          <div class="meta-item"><span>Extends: </span>Da Silva et al. (2024)</div>
-          <div class="meta-item"><span>Status: </span>In Progress</div>
-        </div>
-        <div class="exp-tags">
-          <span class="tag-pill green">Featured</span>
-          <span class="tag-pill">Instance Segmentation</span>
-          <span class="tag-pill">YOLOv11</span>
-          <span class="tag-pill">Forestry Robotics</span>
-          <span class="tag-pill">PyTorch</span>
-          <span class="tag-pill">TRIBE Lab Gap</span>
-        </div>
-      </div>
-      <div class="project-badge">⭐ FEATURED</div>
-    </div>
-
-    <div class="project-card">
-      <div>
-        <div class="project-title">Plant Disease Detection — MobileNetV2</div>
-        <div class="project-desc">
-          Transfer learning pipeline for 38-class plant disease classification on PlantVillage. 
-          Achieves ~92% validation accuracy with MobileNetV2 fine-tuning. Lightweight enough 
-          for edge deployment on farm-embedded hardware. Full code, training logs, and results 
-          published openly on GitHub.
-        </div>
-        <div class="project-meta">
-          <div class="meta-item"><span>Dataset: </span>PlantVillage (54,000+ images)</div>
-          <div class="meta-item"><span>Model: </span>MobileNetV2</div>
-          <div class="meta-item"><span>Accuracy: </span>~92% Validation</div>
-        </div>
-        <div class="exp-tags">
-          <span class="tag-pill green">Complete</span>
-          <span class="tag-pill">Classification</span>
-          <span class="tag-pill">Transfer Learning</span>
-          <span class="tag-pill">Edge-deployable</span>
-          <span class="tag-pill">TensorFlow</span>
-          <a href="https://github.com/Mohamed-Elareef/plant-disease-detection" class="tag-pill green" style="text-decoration:none;" target="_blank">→ GitHub</a>
-        </div>
-      </div>
-      <div class="project-badge">✓ COMPLETE</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ── RESEARCH INTERESTS ── -->
-<section id="research">
-  <div class="section-tag">// focus areas</div>
-  <h2 class="section-title">Research Interests</h2>
-  <p class="section-sub">Computational approaches to agricultural challenges — where solid engineering meets field robotics and machine perception.</p>
-  <div class="interests-grid">
-    <div class="interest-card">
-      <div class="interest-icon">🌲</div>
-      <div class="interest-title">Forestry Perception</div>
-      <div class="interest-desc">Instance segmentation and 3D localization of tree trunks for autonomous forestry robots — directly extending TRIBE Lab / INESC TEC published benchmarks.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">🌿</div>
-      <div class="interest-title">Plant Disease Detection</div>
-      <div class="interest-desc">Deep learning–based classification enabling early crop disease intervention and reduced pesticide use in precision agriculture deployments.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">🤖</div>
-      <div class="interest-title">Agricultural Robotics</div>
-      <div class="interest-desc">Autonomous navigation and manipulation in unstructured field environments — robotic pollination, precision spraying, and fruit detection/harvesting.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">👁️</div>
-      <div class="interest-title">Computer Vision</div>
-      <div class="interest-desc">Object detection, semantic and instance segmentation, and sensor fusion for real-time scene understanding in agricultural and forestry settings.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">📈</div>
-      <div class="interest-title">Predictive Modeling</div>
-      <div class="interest-desc">ML-based time-series forecasting applied to agricultural yields and market dynamics — MSc thesis focused on deep learning for stock price prediction.</div>
-    </div>
-    <div class="interest-card">
-      <div class="interest-icon">⚙️</div>
-      <div class="interest-title">Edge Deployment</div>
-      <div class="interest-desc">Compressing and optimizing models (MobileNet, YOLO variants) for deployment on resource-constrained embedded systems in field environments.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <div class="section-tag">// technical stack</div>
-  <h2 class="section-title">Skills</h2>
-  <p class="section-sub">Rare combination: production software engineering depth plus applied AI research skills.</p>
-
-  <div class="skills-layout">
-    <div>
-      <div class="skill-group-title">AI / Computer Vision</div>
-      <div class="skill-item"><span class="skill-name">PyTorch / TensorFlow</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">YOLO (v8 / v11)</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">OpenCV</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Transfer Learning</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">scikit-learn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-    </div>
-    <div>
-      <div class="skill-group-title">Backend Engineering</div>
-      <div class="skill-item"><span class="skill-name">PHP / Laravel</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Symfony / Django</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">FastAPI / Flask</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">MySQL / PostgreSQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-    </div>
-    <div>
-      <div class="skill-group-title">Engineering Tools</div>
-      <div class="skill-item"><span class="skill-name">Linux / Bash</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Git / GitHub</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Docker</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Vue.js</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">REST API Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
-    </div>
-    <div>
-      <div class="skill-group-title">Research Skills</div>
-      <div class="skill-item"><span class="skill-name">Literature Review</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Dataset Curation</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Experiment Design</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Technical Writing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
-      <div class="skill-item"><span class="skill-name">Reproducible Pipelines</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="skill-group-title" style="margin-top:2.5rem;margin-bottom:1rem;">Languages</div>
-    <div class="lang-grid">
-      <div class="lang-card"><div class="lang-name">Arabic</div><div class="lang-level">Native</div></div>
-      <div class="lang-card"><div class="lang-name">English</div><div class="lang-level">Professional · C1+</div></div>
-      <div class="lang-card"><div class="lang-name">Portuguese</div><div class="lang-level">Professional · B2</div></div>
-      <div class="lang-card"><div class="lang-name">French</div><div class="lang-level">Intermediate · B1</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EDUCATION ── -->
-<section id="education">
-  <div class="section-tag">// academic background</div>
-  <h2 class="section-title">Education</h2>
-  <p class="section-sub">Formal academic training in AI built on top of a long engineering career — giving the research a practical anchor.</p>
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="tl-date">2022 – 2024</div>
-      <div class="tl-degree">Master of Science — Artificial Intelligence</div>
-      <div class="tl-place">Cairo University · Egypt</div>
-      <div class="tl-note">
-        Research focus: applications of deep learning to time-series forecasting, 
-        specifically stock price prediction using recurrent and attention-based architectures. 
-        Concurrent development of computer vision skills applied to agricultural and medical imaging domains.
-      </div>
-    </div>
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="tl-date">Before 2015</div>
-      <div class="tl-degree">Bachelor's Degree — Computer Science / Software Engineering</div>
-      <div class="tl-place">Egypt</div>
-      <div class="tl-note">
-        Foundations in algorithms, data structures, software engineering, and applied mathematics. 
-        Starting point for 8+ years of professional backend development.
+      <div class="fcard s">
+        <span class="pill b"><span class="en">Articles</span><span class="ar">مقالات</span></span>
+        <h3 style="font-size:1.2rem"><span class="en">Long-form writing</span><span class="ar">مقالات مطوّلة</span></h3>
+        <p><span class="en">Practical articles on AI systems, automation and governance. The first one is in progress.</span><span class="ar">مقالات عملية عن أنظمة الذكاء الاصطناعي والأتمتة والحوكمة. أول واحدة قيد الكتابة.</span></p>
       </div>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="section-tag">// get in touch</div>
-  <div class="contact-grid">
-    <div>
-      <h2 class="section-title">Open to Research<br>&amp; Collaboration</h2>
-      <p class="section-sub" style="margin-bottom:0">
-        Interested in collaborating with researchers, supervisors and companies working on 
-        enterprise AI, decision-making and organisational knowledge. Based in Lisbon, Portugal.
-      </p>
+<section id="work"><div class="wrap">
+  <div class="tag rv">// selected_work</div>
+  <h2 class="rv"><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></h2>
+  <p class="sub rv"><span class="en">Systems I've built and research I've contributed to.</span><span class="ar">أنظمة بنيتها وأبحاث شاركت فيها.</span></p>
+  <div class="work">
+    <div class="w rv"><div class="top"><span>AUTOMATION · AGENTS</span><span>2026</span></div>
+      <h3><span class="en">Agentic operations platform</span><span class="ar">منصة عمليات بالوكلاء الذكيين</span></h3>
+      <p><span class="en">A self-hosted platform of MCP servers, browser agents and n8n workflows that runs daily operations end-to-end, with an approval inbox, model routing under a monthly cost cap, and a live dashboard.</span><span class="ar">منصة مستضافة ذاتياً من خوادم MCP ووكلاء متصفح وسير عمل n8n بتدير عمليات يومية من أولها لآخرها، فيها صندوق موافقات، وتوجيه بين النماذج تحت حد تكلفة شهري، ولوحة تحكم مباشرة.</span></p></div>
+    <div class="w rv"><div class="top"><span>AUTOMATION · OPS</span><span>2026</span></div>
+      <h3><span class="en">Short-term rental operations automation</span><span class="ar">أتمتة عمليات الإيجار قصير المدى</span></h3>
+      <p><span class="en">Automation for a multi-unit rental portfolio: guest messaging, calendars, pricing and claims — handled through AI agents with the host approving every action.</span><span class="ar">أتمتة لمحفظة وحدات إيجار: رسائل الضيوف، التقويمات، الأسعار، والمطالبات — من خلال وكلاء ذكيين والمالك بيوافق على كل خطوة.</span></p></div>
+    <div class="w rv"><div class="top"><span>RESEARCH · MEDICAL AI</span><span>2026</span></div>
+      <h3><span class="en">AI-based fetal echocardiography</span><span class="ar">تحليل صدى قلب الجنين بالذكاء الاصطناعي</span></h3>
+      <p><span class="en">Voluntary research collaborator with Recep Tayyip Erdoğan University — applied computer vision and methodology review on a published study.</span><span class="ar">متعاون بحثي تطوعي مع جامعة رجب طيب أردوغان — رؤية حاسوبية تطبيقية ومراجعة منهجية في دراسة منشورة.</span></p></div>
+    <div class="w rv"><div class="top"><span>COMPUTER VISION · ROBOTICS</span><span>2026</span></div>
+      <h3><span class="en">Forestry trunk segmentation</span><span class="ar">تقسيم جذوع الأشجار للروبوتات</span></h3>
+      <p><span class="en">YOLOv11 instance segmentation on ForTrunkDet2022, extending published work on perception for autonomous forestry robots.</span><span class="ar">تقسيم بـ YOLOv11 على بيانات ForTrunkDet2022، امتداد لأبحاث منشورة عن الإدراك للروبوتات الغابية الذاتية.</span></p>
+      <a class="lnk" href="https://github.com/Mohamed-Elareef/forestry-trunk-segmentation" target="_blank" rel="noopener">GitHub →</a></div>
+    <div class="w rv"><div class="top"><span>COMPUTER VISION · AGRICULTURE</span><span>2026</span></div>
+      <h3><span class="en">Plant disease detection</span><span class="ar">كشف أمراض النباتات</span></h3>
+      <p><span class="en">MobileNetV2 transfer learning on 38 PlantVillage classes, ~92% validation accuracy, light enough for edge devices.</span><span class="ar">تعلّم بالنقل بـ MobileNetV2 على 38 فئة من PlantVillage، دقة تحقق حوالي 92%، وخفيف كفاية للأجهزة الطرفية.</span></p>
+      <a class="lnk" href="https://github.com/Mohamed-Elareef/plant-disease-detection" target="_blank" rel="noopener">GitHub →</a></div>
+    <div class="w rv"><div class="top"><span>DEEP LEARNING · FINANCE</span><span>2022–24</span></div>
+      <h3><span class="en">Stock price prediction (MSc thesis)</span><span class="ar">التنبؤ بأسعار الأسهم (رسالة الماجستير)</span></h3>
+      <p><span class="en">Recurrent and attention-based deep learning models for time-series forecasting — Cairo University.</span><span class="ar">نماذج تعلّم عميق تكرارية وقائمة على الانتباه للتنبؤ بالسلاسل الزمنية — جامعة القاهرة.</span></p></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="tag rv">// experience</div>
+  <h2 class="rv"><span class="en">Experience</span><span class="ar">الخبرة</span></h2>
+  <div class="two" style="margin-top:2.4rem">
+    <div class="tl rv">
+      <div class="it"><div class="when">2025 — <span class="en">present</span><span class="ar">الآن</span></div><h4><span class="en">T3 Developer Support — Google project</span><span class="ar">دعم مطورين مستوى 3 — مشروع Google</span></h4><div class="org">Teleperformance Portugal · Lisbon</div><p><span class="en">Complex technical escalations for Google developer apps across the Arabic and UK markets.</span><span class="ar">حالات تقنية معقدة لتطبيقات مطوري Google في السوق العربي والبريطاني.</span></p></div>
+      <div class="it"><div class="when">2024 — <span class="en">present</span><span class="ar">الآن</span></div><h4><span class="en">Independent AI &amp; automation projects</span><span class="ar">مشاريع ذكاء اصطناعي وأتمتة مستقلة</span></h4><div class="org"><span class="en">Self-directed · Lisbon</span><span class="ar">ذاتية · لشبونة</span></div><p><span class="en">Designing and running agentic automation platforms and applied AI research.</span><span class="ar">تصميم وتشغيل منصات أتمتة بالوكلاء الذكيين وبحث تطبيقي في الذكاء الاصطناعي.</span></p></div>
+      <div class="it"><div class="when">2026</div><h4><span class="en">AI Research Collaborator (voluntary)</span><span class="ar">متعاون بحثي في الذكاء الاصطناعي (تطوعي)</span></h4><div class="org">Recep Tayyip Erdoğan University · remote</div></div>
+      <div class="it"><div class="when">2022 — 2024</div><h4><span class="en">MSc, Artificial Intelligence</span><span class="ar">ماجستير الذكاء الاصطناعي</span></h4><div class="org">Cairo University</div></div>
+      <div class="it" style="padding-bottom:0"><div class="when">2015 — 2023</div><h4><span class="en">Senior Backend Developer</span><span class="ar">مطور Backend أول</span></h4><div class="org"><span class="en">Various companies · Egypt &amp; remote</span><span class="ar">شركات متعددة · مصر وعن بُعد</span></div><p><span class="en">Production APIs and full-stack systems with PHP, Laravel, Symfony, Vue.js and Python.</span><span class="ar">واجهات برمجية وأنظمة متكاملة بـ PHP وLaravel وSymfony وVue.js وPython.</span></p></div>
     </div>
-    <div>
-      <div class="contact-links">
-        <a href="https://github.com/Mohamed-Elareef" class="contact-link" target="_blank">
-          <span class="contact-link-icon">⌥</span>
-          <div><span>github.com/Mohamed-Elareef</span><span class="contact-link-label">Open-source projects & reproducible code</span></div>
-        </a>
-        <a href="https://www.kaggle.com/mohamedelareef" class="contact-link" target="_blank">
-          <span class="contact-link-icon">📊</span>
-          <div><span>kaggle.com/mohamedelareef</span><span class="contact-link-label">Datasets, notebooks & experiment results</span></div>
-        </a>
-        <a href="mailto:m.a.elareef@gmail.com" class="contact-link">
-          <span class="contact-link-icon">✉</span>
-          <div><span>m.a.elareef@gmail.com</span><span class="contact-link-label">Research inquiries & collaboration</span></div>
-        </a>
-        <a href="https://www.linkedin.com/in/mohamedelareef" class="contact-link" target="_blank">
-          <span class="contact-link-icon">in</span>
-          <div><span>LinkedIn Profile</span><span class="contact-link-label">Professional network</span></div>
-        </a>
-      </div>
+    <div class="side rv">
+      <h4>// ai_ml</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">scikit-learn</span><span class="chip">LLMs</span></div>
+      <h4>// automation</h4><div class="chips"><span class="chip">MCP servers</span><span class="chip">n8n</span><span class="chip">Playwright</span><span class="chip">Browser agents</span><span class="chip">Webhooks</span></div>
+      <h4>// engineering</h4><div class="chips"><span class="chip">Python</span><span class="chip">PHP / Laravel</span><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Vue.js</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Git</span></div>
+      <h4>// languages</h4><div class="chips"><span class="chip"><span class="en">Arabic · native</span><span class="ar">العربية · أم</span></span><span class="chip"><span class="en">English · C1</span><span class="ar">الإنجليزية · C1</span></span><span class="chip"><span class="en">Portuguese · B2</span><span class="ar">البرتغالية · B2</span></span><span class="chip"><span class="en">French · B1</span><span class="ar">الفرنسية · B1</span></span></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<footer>
-  <div>Mohamed Elareef · <span>m.a.elareef@gmail.com</span></div>
-  <div>Lisbon, <span>Portugal</span> · EU Work Permit · Open to relocation</div>
-</footer>
+<section id="contact"><div class="wrap">
+  <div class="contact rv">
+    <div class="tag">// contact</div>
+    <h2><span class="en">Let's build AI that actually works.</span><span class="ar">خلّينا نبني ذكاء اصطناعي بيشتغل فعلاً.</span></h2>
+    <p class="sub"><span class="en">Open to AI and automation roles, research collaborations and conversations on AI governance.</span><span class="ar">متاح لأدوار الذكاء الاصطناعي والأتمتة، والتعاون البحثي، والنقاش حول حوكمة الذكاء الاصطناعي.</span></p>
+    <div class="btns">
+      <a class="btn p" href="mailto:m.a.elareef@gmail.com">m.a.elareef@gmail.com</a>
+      <a class="btn g" href="https://www.linkedin.com/in/mohamedelareef" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://github.com/Mohamed-Elareef" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Mohamed Elareef</span><span class="en">AI &amp; Automation Engineer · Lisbon</span><span class="ar">مهندس ذكاء اصطناعي وأتمتة · لشبونة</span></div></footer>
 
 <script>
-  const lines = [
-    "$ python train.py --model yolov11 --dataset ForTrunkDet2022",
-    "$ git push  # extending Da Silva et al. (2024) · TRIBE Lab",
-    "$ accuracy: 92%  # plant-disease-detection · PlantVillage",
-    "$ 8yrs PHP/Laravel → MSc AI → Decision Layer research",
-    "$ paper --title 'The Company Brain'  # in preparation",
-  ];
-  let li=0,ci=0,del=false;
-  const el=document.getElementById('typed-text');
-  function type(){
-    const cur=lines[li];
-    if(!del){ el.textContent=cur.slice(0,++ci); if(ci===cur.length){del=true;setTimeout(type,2400);return} }
-    else { el.textContent=cur.slice(0,--ci); if(ci===0){del=false;li=(li+1)%lines.length} }
-    setTimeout(type,del?25:58);
-  }
-  type();
-
-  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.style.opacity='1'}),{threshold:0.08});
-  document.querySelectorAll('.interest-card,.project-card,.timeline-item,.exp-card,.lang-card').forEach(el=>{
-    el.style.opacity='0'; el.style.transition='opacity .55s ease'; obs.observe(el);
-  });
+(function(){
+  var h=document.documentElement,b=document.getElementById('langBtn'),t=document.getElementById('typed');
+  var R={en:["AI & Automation Engineer","AI agents · MCP · n8n","Company Brain research","AI governance · companies & states","Computer vision · robotics"],
+         ar:["مهندس ذكاء اصطناعي وأتمتة","وكلاء ذكيين · MCP · n8n","بحث عقل الشركة","حوكمة الذكاء الاصطناعي · شركات ودول","رؤية حاسوبية · روبوتات"]};
+  var i=0,c=0,del=false,timer;
+  function tick(){var L=R[h.lang]||R.en,s=L[i%L.length];
+    c+=del?-1:1;t.textContent=s.slice(0,c);
+    var d=del?35:70;
+    if(!del&&c>=s.length){del=true;d=1600}else if(del&&c<=0){del=false;i++;d=300}
+    timer=setTimeout(tick,d)}
+  function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';
+    try{localStorage.setItem('lang',l)}catch(e){} clearTimeout(timer);i=0;c=0;del=false;tick()}
+  var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+  var q=new URLSearchParams(location.search).get('lang');
+  set(q==='ar'||q==='en'?q:(s||'en'));
+  b.onclick=function(){set(h.lang==='ar'?'en':'ar')};
+  var LG=["<b>✓</b> agent: inbox triaged · <i>3 drafts</i> awaiting approval","<b>✓</b> router: model=haiku · cost <i>$0.002</i> · cap ok","<b>✓</b> vision: 38 classes · <i>92%</i> val. accuracy","<b>✓</b> decision layer: signal → owner → <i>action</i>","<b>✓</b> governance: audit log written · <i>human-in-the-loop</i>","<b>✓</b> workflow: n8n webhook → MCP → <i>done</i>"],li=0,lg=document.getElementById('log');
+  function lt(){var d=document.createElement('div');d.innerHTML=LG[li++%LG.length];lg.appendChild(d);while(lg.children.length>2)lg.removeChild(lg.firstChild)}
+  lt();lt();setInterval(lt,2200);
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
 </script>
 </body>
 </html>
